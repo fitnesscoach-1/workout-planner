@@ -1,0 +1,359 @@
+/* ===================================== */
+/*              GLOBAL STYLES            */
+/* ===================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1e40af;
+  --text-dark: #1f2937;
+  --text-light: #6b7280;
+  --background: #ffffff;
+  --hero-bg: linear-gradient(135deg, #f8faff, #eef4ff);
+}
+
+body, #root {
+  font-family: "Poppins", sans-serif;
+  background: var(--background);
+  color: var(--text-dark);
+  overflow-x: hidden;
+
+  /* New: Flex layout to push footer to bottom */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Remove default Vite button styles */
+button {
+  all: unset;
+  padding: 12px 24px;
+  background: var(--primary);
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: var(--primary-dark);
+}
+
+/* ===================================== */
+/*                NAVBAR                 */
+/* ===================================== */
+
+.navbar-container {
+  width: 100%;                 /* Full width */
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  /* Gradient background */
+  background: linear-gradient(90deg, #2563eb, #00ffff); /* Blue to Aqua */
+  
+  /* Optional shadow */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  
+  /* Stick to top */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Navbar text & icons color */
+.navbar-links {
+  display: flex;
+  gap: 40px;           /* Space between links */
+  align-items: center;  /* Vertically center links */
+}
+
+.navbar-links a {
+  color: rgb(29, 5, 5);          /* White text on gradient */
+  font-size: 16px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.navbar-links a:hover {
+  color: #c25308;  
+  font-size: 20px;      /* lighter hover color */
+}
+.navbar-logo {
+  font-size: 24px;
+  font-weight: 700;
+
+  /* Make logo text white */
+  color: white;
+}
+
+
+/* Mobile Icon */
+.menu-icon {
+  display: none;
+  font-size: 32px;
+  cursor: pointer;
+  color: #2563eb;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  background: white;
+  position: absolute;
+  top: 65px;
+  right: 20px;
+  padding: 20px;
+  border-radius: 10px;
+  gap: 15px;
+  width: 180px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.mobile-menu a {
+  color: #2563eb;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.mobile-menu.active {
+  display: flex;
+}
+
+/* Mobile View */
+@media (max-width: 768px) {
+  .navbar-links {
+    display: none;
+  }
+
+  .menu-icon {
+    display: block;
+  }
+}
+
+/* ===================================== */
+/*              HERO SECTION             */
+/* ===================================== */
+
+.hero-section {
+  padding: 160px 20px 100px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 140px;
+
+  /* NEW: background image */
+  background-image: url('/images/fitness-landing.jpg'); /* path to your image */
+  background-size: cover;      /* makes image cover entire section */
+  background-position: center; /* center the image */
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.hero-container {
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 80px;
+}
+
+/* Left Side */
+.hero-left {
+  flex: 1;
+}
+
+.hero-title {
+  font-size: 58px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.hero-subtitle {
+  font-size: 18px;
+  color: var(--text-light);
+  max-width: 450px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+/* Right Side */
+.hero-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+.hero-btn {
+  padding: 14px 28px;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 10px;
+
+  /* Gradient background */
+  background: linear-gradient(90deg, #2563eb, #00ffff);
+  color: rgb(12, 11, 11);
+
+  cursor: pointer;
+  transition: 0.3s;
+  border: none; /* remove default border */
+}
+
+/* Hover effect */
+.hero-btn:hover {
+  background: linear-gradient(90deg, #1e40af, #00e0e0); /* slightly darker gradient on hover */
+  color: white;
+}
+
+
+
+/* ===================================== */
+/*               LOGIN CARD              */
+/* ===================================== */
+
+.login-card {
+  width: 360px;
+  padding: 32px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.08);
+}
+
+.login-card h2 {
+  color: var(--primary);
+  margin-bottom: 18px;
+  font-size: 24px;
+}
+
+.login-card label {
+  font-size: 15px;
+  color: var(--text-dark);
+  margin: 10px 0 6px;
+  display: block;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid #d1d5db;
+  font-size: 16px;
+  margin-bottom: 12px;
+  outline: none;
+  transition: 0.25s;
+}
+
+.login-card input:focus {
+  border-color: var(--primary);
+}
+
+.login-btn {
+  display: block;            /* makes margin auto work */
+  margin: 20px auto 0;       /* top margin 20px, center horizontally */
+  padding: 14px;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+  border-radius: 10px;
+  cursor: pointer;
+  width: 50%;
+
+  /* Gradient background */
+  background: linear-gradient(90deg, #2563eb, #00ffff);
+  color: rgb(8, 6, 6);
+  border: none;
+  transition: 0.3s;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Hover effect */
+.login-btn:hover {
+  background: linear-gradient(90deg, #1e40af, #00e0e0);
+  color: white;
+}
+
+
+
+/* ===================================== */
+/*              RESPONSIVE               */
+/* ===================================== */
+
+@media (max-width: 900px) {
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .hero-left {
+    order: 1;
+  }
+
+  .hero-right {
+    order: 2;
+    width: 100%;
+  }
+
+  .nav-links {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-title {
+    font-size: 42px;
+  }
+
+  .hero-section {
+    padding-top: 140px;
+  }
+}
+
+/* ===================================== */
+/*              PAGE CENTER               */
+/* ===================================== */
+
+.page-center {
+  flex: 1;                   /* Take remaining space */
+  display: flex;
+  justify-content: center;    /* Center horizontally */
+  align-items: center;        /* Center vertically */
+  text-align: center;
+  padding: 20px;              /* Add some spacing from navbar/footer */
+}
+
+
+/* ===================================== */
+/*                FOOTER                 */
+/* ===================================== */
+
+.footer {
+  width: 100%;
+  /* Gradient background same as Navbar */
+  background: linear-gradient(90deg, #2563eb, #00ffff); /* Blue → Aqua */
+  
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  flex-shrink: 0;   /* prevents footer from shrinking */
+}
+
+.main-content {
+  flex: 1;                  /* Take all space between navbar and footer */
+  display: flex;
+  flex-direction: column;
+}
